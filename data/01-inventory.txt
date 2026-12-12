@@ -1,0 +1,63 @@
+### PnP devices VID_1532
+
+Status  Class    FriendlyName                                  InstanceId
+------  -----    ------------                                  ----------
+OK      USB      Dispositivo USB composito                     USB\VID_1532&PID_00A6\000000000000
+Unknown Keyboard Tastiera HID                                  HID\VID_1532&PID_00A5&MI_02\8&1A740364&0&0000
+OK      HIDClass Dispositivo controllo consumi compatibile HID HID\VID_1532&PID_00A6&MI_01&COL03\9&2A60D6E5&0&0002
+OK      HIDClass Dispositivo compatibile HID                   HID\VID_1532&PID_00A6&MI_01&COL08\9&2A60D6E5&0&0007
+Unknown HIDClass Dispositivo compatibile HID                   HID\VID_1532&PID_00A5&MI_01&COL05\8&2B0771F&0&0004
+Unknown HIDClass Dispositivo compatibile HID                   HID\VID_1532&PID_00A5&MI_01&COL04\8&2B0771F&0&0003
+Unknown HIDClass Controller di sistema compatibile HID         HID\VID_1532&PID_00A5&MI_01&COL03\8&2B0771F&0&0002
+Unknown HIDClass Dispositivo controllo consumi compatibile HID HID\VID_1532&PID_00A5&MI_01&COL02\8&2B0771F&0&0001
+Unknown Keyboard Tastiera HID                                  HID\VID_1532&PID_00A5&MI_01&COL01\8&2B0771F&0&0000
+OK      HIDClass Controller di sistema compatibile HID         HID\VID_1532&PID_00A6&MI_01&COL04\9&2A60D6E5&0&0003
+Unknown HIDClass Dispositivo di input USB                      USB\VID_1532&PID_00A5&MI_00\7&349EBAFC&0&0000
+Unknown Mouse    Mouse compatibile HID                         HID\VID_1532&PID_00A5&MI_00\8&2687B4E1&0&0000
+OK      HIDClass Dispositivo compatibile HID                   HID\VID_1532&PID_00A6&MI_01&COL05\9&2A60D6E5&0&0004
+Unknown HIDClass Dispositivo di input USB                      USB\VID_1532&PID_00A5&MI_01\7&349EBAFC&0&0001
+Unknown USB      Dispositivo USB composito                     USB\VID_1532&PID_00A5\000000000000
+OK      HIDClass Dispositivo di input USB                      USB\VID_1532&PID_00A6&MI_02\8&77CAE1E&0&0002
+OK      HIDClass Dispositivo di input USB                      USB\VID_1532&PID_00A6&MI_01\8&77CAE1E&0&0001
+OK      Keyboard Tastiera HID                                  HID\VID_1532&PID_00A6&MI_01&COL01\9&2A60D6E5&0&0000
+OK      HIDClass Dispositivo di input USB                      USB\VID_1532&PID_00A6&MI_00\8&77CAE1E&0&0000
+OK      HIDClass Dispositivo compatibile HID                   HID\VID_1532&PID_00A6&MI_01&COL06\9&2A60D6E5&0&0005
+Unknown HIDClass Dispositivo di input USB                      USB\VID_1532&PID_00A5&MI_02\7&349EBAFC&0&0002
+OK      Keyboard Tastiera HID                                  HID\VID_1532&PID_00A6&MI_02\9&1730BAA7&0&0000
+OK      Mouse    Mouse compatibile HID                         HID\VID_1532&PID_00A6&MI_01&COL02\9&2A60D6E5&0&0001
+OK      HIDClass Dispositivo compatibile HID                   HID\VID_1532&PID_00A6&MI_01&COL07\9&2A60D6E5&0&0006
+OK      Mouse    Mouse compatibile HID                         HID\VID_1532&PID_00A6&MI_00\9&1F6291C&0&0000
+
+
+### Signed drivers for Razer devices
+
+DeviceName                            DriverProviderName DriverVersion   DriverDate          InfName      DeviceID
+----------                            ------------------ -------------   ----------          -------      --------
+HID Keyboard Device                   Microsoft          10.0.26100.9818 2006-06-21 02:00:00 keyboard.inf HID\VID_1532&PID_00A6&MI_02\9&1730BAA7&0&0000
+USB Input Device                      Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    USB\VID_1532&PID_00A6&MI_02\8&77CAE1E&0&0002
+HID-compliant device                  Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    HID\VID_1532&PID_00A6&MI_01&COL08\9&2A60D6E5&0&0007
+HID-compliant device                  Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    HID\VID_1532&PID_00A6&MI_01&COL07\9&2A60D6E5&0&0006
+HID-compliant device                  Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    HID\VID_1532&PID_00A6&MI_01&COL06\9&2A60D6E5&0&0005
+HID-compliant device                  Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    HID\VID_1532&PID_00A6&MI_01&COL05\9&2A60D6E5&0&0004
+HID-compliant system controller       Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    HID\VID_1532&PID_00A6&MI_01&COL04\9&2A60D6E5&0&0003
+HID-compliant consumer control device Microsoft          10.0.26100.1    2006-06-21 02:00:00 hidserv.inf  HID\VID_1532&PID_00A6&MI_01&COL03\9&2A60D6E5&0&0002
+HID-compliant mouse                   Microsoft          10.0.26100.9974 2006-06-21 02:00:00 msmouse.inf  HID\VID_1532&PID_00A6&MI_01&COL02\9&2A60D6E5&0&0001
+HID Keyboard Device                   Microsoft          10.0.26100.9818 2006-06-21 02:00:00 keyboard.inf HID\VID_1532&PID_00A6&MI_01&COL01\9&2A60D6E5&0&0000
+USB Input Device                      Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    USB\VID_1532&PID_00A6&MI_01\8&77CAE1E&0&0001
+HID-compliant mouse                   Microsoft          10.0.26100.9974 2006-06-21 02:00:00 msmouse.inf  HID\VID_1532&PID_00A6&MI_00\9&1F6291C&0&0000
+USB Input Device                      Microsoft          10.0.26100.9974 2006-06-21 02:00:00 input.inf    USB\VID_1532&PID_00A6&MI_00\8&77CAE1E&0&0000
+USB Composite Device                  Microsoft          10.0.26100.9818 2006-06-21 02:00:00 usb.inf      USB\VID_1532&PID_00A6\000000000000
+
+
+### Third-party Razer driver packages (pnputil)
+
+### Installed Razer software
+
+### Razer services / processes
+
+### Mouse wheel settings (HKCU)
+
+WheelScrollLines : 2
+WheelScrollChars : 3
+
+

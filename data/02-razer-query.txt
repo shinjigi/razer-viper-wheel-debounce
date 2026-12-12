@@ -1,0 +1,36 @@
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x06
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x02
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x000C usage=0x01
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=0 usage_page=0x0001 usage=0x02
+   tid=0x1F status=0x02 raw=02 1f 00 00 00 02 00 81 02 01 00 00
+     firmware      status=0x02 args=02 01
+     serial        status=0x02 args=<redacted>
+     battery       status=0x02 args=00 ff
+     charging      status=0x02 args=00 00
+     polling_rate  status=0x02 args=01
+     dpi           status=0x02 args=01 0c 80 0c 80 00 00
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x80
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=2 usage_page=0x0001 usage=0x06
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x00
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x00
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x00
+   tid=0x1F feature report failed: read error
+
+== Viper V2 Pro (wireless dongle) iface=1 usage_page=0x0001 usage=0x00
+   tid=0x1F feature report failed: read error

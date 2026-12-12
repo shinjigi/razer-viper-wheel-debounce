@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheel test - Viper V2 Pro</title>
+<style>
+  :root {
+    --bg: #111418;
+    --panel: #1b2026;
+    --raised: #232a31;
+    --line: #262c33;
+    --border: #39424c;
+    --text: #e8ecf0;
+    --muted: #9aa5b1;
+    --ok: #3ddc84;
+    --on-ok: #0b1a10;
+    --bad: #ff4d4d;
+    --bad-bg: #3a1416;
+    --warn: #ffb020;
+    --row-h: 56px;
+    --space-xs: 4px;
+    --space-s: 8px;
+    --gap: 12px;
+    --radius-s: 8px;
+    --radius: 10px;
+    --sidebar-w: 320px;
+    --flash-ms: 350ms;
+    font-family: system-ui, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+  body { display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: var(--gap); padding: var(--gap); }
+  #tape {
+    position: relative; overflow: hidden; background: var(--panel); border-radius: var(--radius);
+    outline: 3px solid transparent; transition: outline-color var(--flash-ms);
+  }
+  #tape.flash-bad { outline-color: var(--bad); background: var(--bad-bg); }
+  #rows { position: absolute; left: 0; right: 0; top: 50%; }
+  .row {
+    height: var(--row-h); display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-variant-numeric: tabular-nums; color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  .row.current { color: var(--text); font-size: 40px; font-weight: 700; background: var(--raised); }
+  #arrow {
+    position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+    font-size: 64px; color: var(--ok); pointer-events: none;
+  }
+  #arrow.bad { color: var(--bad); }
+  aside { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+  .card { background: var(--panel); border-radius: var(--radius); padding: var(--gap); }
+  .modes { display: flex; gap: var(--space-s); }
+  button {
+    flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--raised);
+    color: var(--text); font-size: 15px; cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: var(--ok); color: var(--on-ok); border-color: var(--ok); font-weight: 700; }
+  button:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  .stat { display: flex; justify-content: space-between; font-size: 18px; padding: var(--space-xs) 0; }
+  .stat b { font-variant-numeric: tabular-nums; }
+  .stat.bad b { color: var(--bad); }
+  #rate { font-size: 36px; font-weight: 700; text-align: center; padding: var(--space-s) 0; }
+  table.win { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: var(--space-s); }
+  table.win th, table.win td { padding: var(--space-xs) 6px; text-align: right; border-bottom: 1px solid var(--line); }
+  table.win th:first-child, table.win td:first-child { text-align: left; color: var(--muted); font-weight: 400; }
+  table.win th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  table.win td.bad { color: var(--bad); font-weight: 700; }
+  #log {
+    flex: 1; min-height: 0; max-height: 120px; overflow: auto;
+    font: 13px/1.5 ui-monospace, Consolas, monospace; color: var(--muted);
+  }
+  #log .bad { color: var(--bad); }
+  .hint { color: var(--muted); font-size: 13px; margin: 0; }
+  .modes + .hint { margin-top: var(--space-s); }
+  @media (min-width: 721px) {
+    body { grid-template-columns: 1fr var(--sidebar-w); grid-template-rows: none; }
+    #log { max-height: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #tape { transition: none; } }
+</style>
+</head>
+<body>
+<main id="tape" aria-label="Test tape: scroll with the wheel">
+  <div id="rows"></div>
+  <div id="arrow" aria-hidden="true">▼</div>
+</main>
+<aside>
+  <div class="card">
+    <div class="modes" role="group" aria-label="Expected direction">
+      <button id="mode-down" aria-pressed="true">Test DOWN ▼</button>
+      <button id="mode-up" aria-pressed="false">Test UP ▲</button>
+    </div>
+    <p class="hint">Scroll only in the chosen direction, one notch at a time or continuously. Every notch in the opposite direction flashes red.</p>
+  </div>
+  <div class="card" aria-live="polite">
+    <div id="rate">0.0%</div>
+    <table class="win" aria-label="Averages per window">
+      <thead><tr><th></th><th>Last 10</th><th>Last 25</th><th>All</th></tr></thead>
+      <tbody>
+        <tr><td>Anomalies</td><td id="w10-rate">-</td><td id="w25-rate">-</td><td id="wall-rate">-</td></tr>
+        <tr><td>Mean interval</td><td id="w10-dt">-</td><td id="w25-dt">-</td><td id="wall-dt">-</td></tr>
+      </tbody>
+    </table>
+    <div class="stat"><span>Total notches</span><b id="s-total">0</b></div>
+    <div class="stat"><span>Expected direction</span><b id="s-ok">0</b></div>
+    <div class="stat bad"><span>Reversals (bounce)</span><b id="s-rev">0</b></div>
+    <div class="stat"><span>Events merged by the browser</span><b id="s-merged">0</b></div>
+    <div class="stat"><span>Duration</span><b id="s-time">0 s</b></div>
+  </div>
+  <div class="card modes">
+    <button id="btn-reset">Reset</button>
+    <button id="btn-csv">Export CSV</button>
+  </div>
+  <div class="card" id="log" aria-label="Latest events"></div>
+</aside>
+<script>
+"use strict";
+// One notch is normally one wheel event, but Chromium coalesces queued wheel events when the page is busy:
+// |deltaY| then holds several notches. The per-notch unit is learned as the smallest |deltaY| seen (it depends
+// on the Windows scroll setting). Opposite notches coalesced together cancel out and stay invisible.
+const MERGE_FACTOR = 1.5;
+const VISIBLE_ROWS = 25;
+const HALF = Math.floor(VISIBLE_ROWS / 2);
+
+const rootStyle = getComputedStyle(document.documentElement);
+function cssMs(name) {
+  const raw = rootStyle.getPropertyValue(name).trim();
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n)) return 0;
+  return raw.endsWith("ms") ? n : n * 1000;
+}
+const FLASH_MS = cssMs("--flash-ms");
+const ROW_H = parseFloat(rootStyle.getPropertyValue("--row-h")) || 0;
+
+const tape = document.getElementById("tape");
+const rowsEl = document.getElementById("rows");
+const arrow = document.getElementById("arrow");
+const logEl = document.getElementById("log");
+const ui = {
+  total: document.getElementById("s-total"), ok: document.getElementById("s-ok"),
+  rev: document.getElementById("s-rev"), merged: document.getElementById("s-merged"),
+  time: document.getElementById("s-time"), rate: document.getElementById("rate"),
+};
+
+let expected = 1; // +1 = down, -1 = up
+let position = 0;
+let events = [];
+let stats = { total: 0, ok: 0, rev: 0, merged: 0 };
+let unit = null;
+let lastT = null;
+let startT = null;
+let flashTimer = null;
+
+// Rows are built once; each notch only rewrites their numbers.
+const rowEls = [];
+for (let k = 0; k < VISIBLE_ROWS; k++) {
+  const row = document.createElement("div");
+  row.className = k === HALF ? "row current" : "row";
+  rowEls.push(row);
+}
+rowsEl.replaceChildren(...rowEls);
+rowsEl.style.transform = `translateY(${-(HALF * ROW_H) - ROW_H / 2}px)`;
+
+function renderTape() {
+  for (let k = 0; k < VISIBLE_ROWS; k++) rowEls[k].textContent = String(position - HALF + k);
+}
+
+// Rate = share of notches in REVERSAL events; mean dt is between events and skips the first (no predecessor).
+function windowStats(list) {
+  if (list.length === 0) return null;
+  let notches = 0;
+  let bad = 0;
+  for (const e of list) {
+    notches += e.notches;
+    if (e.anomaly === "REVERSAL") bad += e.notches;
+  }
+  const dts = list.filter((e) => e.dt !== null).map((e) => e.dt);
+  const meanDt = dts.length === 0 ? null : dts.reduce((a, b) => a + b, 0) / dts.length;
+  return { rate: 100 * bad / notches, bad, meanDt };
+}
+
+function renderWindows() {
+  const windows = [["w10", events.slice(-10)], ["w25", events.slice(-25)], ["wall", events]];
+  for (const [id, list] of windows) {
+    const w = windowStats(list);
+    const rateCell = document.getElementById(`${id}-rate`);
+    rateCell.textContent = w === null ? "-" : `${w.rate.toFixed(1)}%`;
+    rateCell.className = w !== null && w.bad > 0 ? "bad" : "";
+    document.getElementById(`${id}-dt`).textContent = w === null || w.meanDt === null ? "-" : `${w.meanDt.toFixed(0)} ms`;
+  }
+}
+
+function renderStats() {
+  renderWindows();
+  ui.total.textContent = stats.total;
+  ui.ok.textContent = stats.ok;
+  ui.rev.textContent = stats.rev;
+  ui.merged.textContent = stats.merged;
+  ui.rate.textContent = stats.total === 0 ? "0.0%" : `${(100 * stats.rev / stats.total).toFixed(1)}%`;
+  ui.rate.style.color = stats.rev === 0 ? "var(--ok)" : "var(--bad)";
+  ui.time.textContent = startT === null || lastT === null ? "0 s" : `${((lastT - startT) / 1000).toFixed(1)} s`;
+}
+
+function flashBad() {
+  tape.classList.remove("flash-bad");
+  void tape.offsetWidth; // restart the transition on consecutive anomalies
+  tape.classList.add("flash-bad");
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => tape.classList.remove("flash-bad"), FLASH_MS);
+}
+
+function addLog(e) {
+  const line = document.createElement("div");
+  if (e.anomaly === "REVERSAL") line.className = "bad";
+  const count = e.notches > 1 ? ` x${e.notches} MERGED` : "";
+  line.textContent = `${e.dir === 1 ? "▼" : "▲"} dt=${e.dt === null ? "-" : e.dt.toFixed(0)}ms${count} ${e.anomaly}`;
+  logEl.prepend(line);
+  while (logEl.childElementCount > 200) logEl.lastElementChild.remove();
+}
+
+function setMode(dir) {
+  expected = dir;
+  document.getElementById("mode-down").setAttribute("aria-pressed", String(dir === 1));
+  document.getElementById("mode-up").setAttribute("aria-pressed", String(dir === -1));
+  arrow.textContent = dir === 1 ? "▼" : "▲";
+  reset();
+}
+
+function reset() {
+  events = [];
+  stats = { total: 0, ok: 0, rev: 0, merged: 0 };
+  unit = null;
+  lastT = null;
+  startT = null;
+  position = 0;
+  logEl.replaceChildren();
+  renderTape();
+  renderStats();
+}
+
+window.addEventListener("wheel", (ev) => {
+  ev.preventDefault();
+  if (ev.deltaY === 0) return;
+  const dir = ev.deltaY > 0 ? 1 : -1;
+  const size = Math.abs(ev.deltaY);
+  // A first event that is already merged sets the unit too high until a single notch arrives; earlier counts stay.
+  if (unit === null || size < unit) unit = size;
+  const merged = size > MERGE_FACTOR * unit;
+  const notches = merged ? Math.round(size / unit) : 1;
+  const t = ev.timeStamp;
+  const dt = lastT === null ? null : t - lastT;
+  if (startT === null) startT = t;
+  let anomaly = "";
+  if (dir !== expected) {
+    anomaly = "REVERSAL";
+    stats.rev += notches;
+    flashBad();
+    arrow.classList.add("bad");
+  } else {
+    stats.ok += notches;
+    arrow.classList.remove("bad");
+  }
+  if (merged) stats.merged++;
+  stats.total += notches;
+  lastT = t;
+  position += dir * notches;
+  const e = { t: t - startT, dt, dir, deltaY: ev.deltaY, deltaMode: ev.deltaMode, notches, anomaly };
+  events.push(e);
+  renderTape();
+  renderStats();
+  addLog(e);
+}, { passive: false });
+
+document.getElementById("mode-down").addEventListener("click", () => setMode(1));
+document.getElementById("mode-up").addEventListener("click", () => setMode(-1));
+document.getElementById("btn-reset").addEventListener("click", reset);
+document.getElementById("btn-csv").addEventListener("click", () => {
+  const header = "t_ms,dt_ms,direction,deltaY,deltaMode,notches,expected,anomaly";
+  const lines = events.map((e) => [
+    e.t.toFixed(1), e.dt === null ? "" : e.dt.toFixed(1), e.dir === 1 ? "down" : "up",
+    e.deltaY, e.deltaMode, e.notches, expected === 1 ? "down" : "up", e.anomaly,
+  ].join(","));
+  const blob = new Blob([[header, ...lines].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  a.href = URL.createObjectURL(blob);
+  a.download = `wheel-test-${expected === 1 ? "down" : "up"}-${stamp}.csv`;
+  // Firefox ignores click() on a detached anchor; revoking at once can cancel the download in Chromium.
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+renderTape();
+renderStats();
+</script>
+</body>
+</html>
