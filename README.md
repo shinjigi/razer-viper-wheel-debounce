@@ -14,7 +14,7 @@ Windows 10 or 11 only.
 
 That is all: the filter is active now, starts by itself at every logon, and restarts within 2 minutes if it ever stops. It acts only on Razer mice (USB vendor id `1532`); other mice are left alone.
 
-- **Check it**: open `wheel-test.html` in your browser, pick **Test UP** or **Test DOWN** and scroll only that way. Wrong-direction notches flash red and are counted as reversals. Run it with the filter on and off (`uninstall.cmd`, then `install.cmd` again) to compare.
+- **Check it**: open the [online wheel test](https://shinjigi.github.io/razer-viper-wheel-debounce/wheel-test.html) (or the local `wheel-test.html`) in your browser, pick **Test UP** or **Test DOWN** and scroll only that way. Wrong-direction notches flash red and are counted as reversals. Run it with the filter on and off (`uninstall.cmd`, then `install.cmd` again) to compare.
 - **Remove it**: double-click `uninstall.cmd`.
 - **Tune it** (optional): run `install.cmd` from a terminal opened in the folder, with options: `install.cmd -HoldMs 100` (how long a reversing notch is held, default 80 ms), `install.cmd -Compensate` (add back one notch for each dropped bounce). Run `install.cmd` again without options to return to the defaults.
 
