@@ -41,4 +41,4 @@ The installer and `start-debounce.cmd` resolve `pythonw.exe` from `-Python`, the
 ## Conventions
 
 - Line endings are mixed: some working-tree files are LF, others CRLF (`git ls-files --eol`); `core.autocrlf=true` stores LF in the index either way. Keep each file's existing endings: edit with the Edit tool or a script that preserves them. `sed -i` is blocked by a hook on CRLF targets.
-- Public GitHub repository `shinjigi/razer-viper-wheel-debounce`. Commit message format: `[RazerViperWheel][#999999] Wheel diagnostics - <message>` (no Jira project for this repo). Stage explicit paths, never a directory, and check `git diff --cached` for personal data before every commit.
+- Public GitHub repository `shinjigi/razer-viper-wheel-debounce`. Commit message format: `[RazerViperWheel][#J-10010] Wheel diagnostics - <message>` (personal Jira project `RAZER`, id 10010; RAZER-1 = diagnostics and filter, RAZER-2 = warranty case; commits before 2026-12-13 carry `#999999`). Stage explicit paths, never a directory, and check `git diff --cached` for personal data before every commit.
