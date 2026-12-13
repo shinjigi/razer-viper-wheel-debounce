@@ -77,7 +77,7 @@ Limits: notches the encoder never sends cannot be recovered, and applications th
 | `scripts/install-autostart.ps1` | Registers the per-user scheduled task that keeps `05` running (logon + 2-minute watchdog), after stopping any running copy; `-WindowMs`, `-HoldMs`, `-Compensate`, `-Python`, `-Remove` |
 | `scripts/_rawinput_probe.py` | Probe that measured the order of the hook and `WM_INPUT` for the same event |
 | `scripts/pdf2txt.py` | Text extraction from the master guide |
-| `wheel-test.html` | Browser test: pick the expected direction, an endless numbered tape moves one row per notch, wrong-direction notches flash red; anomaly rate and mean interval over the last 10, the last 25 and all events; CSV export |
+| `wheel-test.html` | Browser test: pick the expected direction, an endless numbered tape moves one row per notch, each row marked by a coloured shape cycling over five (a reversal shows as the sequence stepping back, easy to follow on a video), wrong-direction notches flash red; anomaly rate and mean interval over the last 10, the last 25 and all events; CSV export |
 
 ## References
 

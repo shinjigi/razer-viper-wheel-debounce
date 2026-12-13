@@ -26,6 +26,13 @@
     --radius: 10px;
     --sidebar-w: 320px;
     --flash-ms: 350ms;
+    --shape-0: #4da3ff;
+    --shape-1: #ffb020;
+    --shape-2: #3ddc84;
+    --shape-3: #c77dff;
+    --shape-4: #ff7eb6;
+    --shape-size: 22px;
+    --shape-size-current: 34px;
     font-family: system-ui, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -43,6 +50,15 @@
     border-bottom: 1px solid var(--line);
   }
   .row.current { color: var(--text); font-size: 40px; font-weight: 700; background: var(--raised); }
+  .row { gap: var(--gap); }
+  .num { min-width: 4ch; text-align: right; }
+  .shape { width: var(--shape-size); height: var(--shape-size); flex: none; }
+  .row.current .shape { width: var(--shape-size-current); height: var(--shape-size-current); }
+  .shape[data-shape="0"] { background: var(--shape-0); border-radius: 50%; }
+  .shape[data-shape="1"] { background: var(--shape-1); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .shape[data-shape="2"] { background: var(--shape-2); }
+  .shape[data-shape="3"] { background: var(--shape-3); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .shape[data-shape="4"] { background: var(--shape-4); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
   #arrow {
     position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
     font-size: 64px; color: var(--ok); pointer-events: none;
@@ -152,18 +168,30 @@ let lastT = null;
 let startT = null;
 let flashTimer = null;
 
-// Rows are built once; each notch only rewrites their numbers.
+// Rows are built once; each notch only rewrites their numbers. The shape cycles with the position (circle,
+// triangle, square, diamond, hexagon), so a reversal shows as the sequence stepping back, readable on a video.
+const SHAPES = 5;
 const rowEls = [];
 for (let k = 0; k < VISIBLE_ROWS; k++) {
   const row = document.createElement("div");
   row.className = k === HALF ? "row current" : "row";
-  rowEls.push(row);
+  const shape = document.createElement("span");
+  shape.className = "shape";
+  shape.setAttribute("aria-hidden", "true");
+  const num = document.createElement("span");
+  num.className = "num";
+  row.append(shape, num);
+  rowEls.push({ shape, num });
 }
-rowsEl.replaceChildren(...rowEls);
+rowsEl.replaceChildren(...rowEls.map((r) => r.shape.parentElement));
 rowsEl.style.transform = `translateY(${-(HALF * ROW_H) - ROW_H / 2}px)`;
 
 function renderTape() {
-  for (let k = 0; k < VISIBLE_ROWS; k++) rowEls[k].textContent = String(position - HALF + k);
+  for (let k = 0; k < VISIBLE_ROWS; k++) {
+    const n = position - HALF + k;
+    rowEls[k].num.textContent = String(n);
+    rowEls[k].shape.dataset.shape = String(((n % SHAPES) + SHAPES) % SHAPES);
+  }
 }
 
 // Rate = share of notches in REVERSAL events; mean dt is between events and skips the first (no predecessor).
