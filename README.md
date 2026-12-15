@@ -64,6 +64,16 @@ Limits: notches the encoder never sends cannot be recovered, and applications th
 
 "Driver updated" is not the question here: a HID mouse uses the Windows inbox drivers, and Razer ships no kernel driver for wheel input. Firmware is the only Razer component that matters.
 
+## Documenting the fault for Razer support
+
+Razer technical support answers a wheel complaint with a fixed checklist, so collect it in one go:
+
+- **Video on the test page**, with the filter off (it hides the bounces): run `uninstall.cmd`, record, then `install.cmd` again. On Windows 11, `Win+Shift+R` (Snipping Tool) records a screen region; switch the microphone on before starting, so each physical click is audible and a dropped notch shows as a click with no movement. Record about 30 s per direction; the UP direction bounced more on this unit.
+- **Their checks**: compressed air on the wheel, Windows up to date, the dongle plugged directly or on the supplied extension adapter with line of sight, latest firmware (see References), every Razer app closed, another PC. If there is no second PC, another mouse working on the same PC isolates the fault just as well.
+- **Their questions**: whether it worked before, when it started, system changes, recent Windows updates, incidents, physical damage (photos of all sides help).
+- **Proof of purchase and country/region.**
+- Do not open the mouse or spray contact cleaner into it before support agrees: it can be read as tampering.
+
 ## Scripts
 
 | Script | Purpose |
@@ -83,6 +93,7 @@ Limits: notches the encoder never sends cannot be recovered, and applications th
 
 - Master guide (not redistributed here): https://dl.razerzone.com/master-guides/RazerSynapse3/VIPERV2PRO-000000165-en.pdf
 - Razer support, downloads: https://mysupport.razer.com/app/answers/detail/a_id/6385
+- Firmware updater for RZ01-04390 (v2.01.01_r1, 2024-01-24; no wheel fix in its release notes): https://mysupport.razer.com/app/answers/detail/a_id/6110
 - Teardown: https://www.techpowerup.com/review/razer-viper-v2-pro/4.html
 - Protocol: https://github.com/openrazer/openrazer
 
@@ -96,6 +107,7 @@ Limits: notches the encoder never sends cannot be recovered, and applications th
 - 2026-12-12 15:41-15:43, joint test (logger and `wheel-test.html` at the same time, 20 s per direction): logger `data/wheel-20261212-154142.csv` down 231 notches / 1 opposite, `data/wheel-20261212-154237.csv` up 227 / 0 opposite; page down 312 notches / 1 inversion, up 300 / 1 inversion (the page ran ~27 s, longer than the logger, hence the higher totals). The fault was in a quiet phase (~0.3%). A `BURST` metric (two notches at dt 0) was removed as an artefact: the hook timestamp has ~15.6 ms resolution and genuine fast spins go below 8 ms.
 - 2026-12-12: filter logic changed to hold-on-reversal (hold 80 ms): the 15:41 capture showed a bounce on restarting after a 281 ms pause, which the 120 ms window let through. Replay: both recorded bounces dropped, all deliberate reversals kept. Compensation (`-Compensate`) stays off until more captures confirm that a bounce replaces a real notch.
 - 2026-12-13: correction to the 15:12 entry: the reversal rate is 0.5% (1 of 197 notches), not 1.5%; the 1.5% also counted the 2 `BURST` rows, later found to be artefacts. The three reference captures still carry `BURST` labels in their `anomaly` column (2, 34 and 18 rows): ignore them, only `REVERSAL` is a bounce. Measured rate on 2026-12-12: 0-0.5% per capture.
+- 2026-12-15, `wheel-test.html` with the filter off: Test DOWN 3 reversals in 96 notches (3.1%), Test UP 19 in 147 (12.9%) in 17 s. The fault has worsened sharply in three days and still favours the UP direction. Compressed air on the wheel brought no improvement; another mouse on the same PC shows no reversals, so the PC is ruled out.
 
 ## License
 
