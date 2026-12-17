@@ -74,6 +74,29 @@ Razer technical support answers a wheel complaint with a fixed checklist, so col
 - **Proof of purchase and country/region.**
 - Do not open the mouse or spray contact cleaner into it before support agrees: it can be read as tampering.
 
+## Replacing the encoder (out of warranty)
+
+The permanent fix is a new encoder: the old one is worn, not defective by brand, so any genuine part of the right size starts a fresh life. Do it only once the support case is closed.
+
+**What to buy**
+
+- **A mechanical encoder 12 mm high** (the height of the axle hole above the board). The figure comes from the TechPowerUp teardown (Kailh, gray body, black core); it dates from 2022, so measure the original with a caliper before desoldering in case a later production run changed supplier.
+- **Not 9 or 11 mm.** Generic size tables found in shops and forums list other models: 9 mm is the original Viper (RZ01-0255) and the Viper Mini, 11 mm the Viper Ultimate. A wrong height misaligns the wheel axle.
+- **Like for like or TTC Gold.** The same Kailh 12 mm is the safe match. TTC Gold 12 mm is the usual community replacement, with a slightly firmer step; its better durability is a widespread opinion, not a measured figure. Both makers are Chinese suppliers to the major mouse brands.
+- Listings give the axle hole as 1.74 mm; check that the variant ordered is 12 mm, and buy from a seller with many reviews (counterfeits exist). Price: about 2-8 EUR, usually a 2-pack, from the maker's store, AliExpress or Amazon EU.
+- An optical encoder does not fit: the board expects a mechanical one.
+
+**Tools**: soldering iron with a fine tip, desoldering braid or pump, flux, a little leaded solder (added to the factory lead-free joints it lowers the melting point and the braid works far better), Torx T6 screwdriver, caliper, spare skates.
+
+**Steps**
+
+1. Peel the front and rear skates; remove the T6 screws underneath.
+2. Lift the top shell slowly and look for a cable to the board before separating the halves.
+3. Take out the wheel; photograph the encoder orientation and measure its height.
+4. Desolder the 3 signal pins and the 2 mounting tabs. The tabs hold the most solder: heat them well and lever one side at a time, never pull. Short passes protect the pads.
+5. Fit the new encoder, solder, reinsert the wheel by bending the encoder slightly to one side (PMM instructions).
+6. Before closing, run `wheel-test.html` with the filter off (`uninstall.cmd`): 30 s per direction with no reversals. Then close, and keep or remove the filter.
+
 ## Scripts
 
 | Script | Purpose |
@@ -95,6 +118,9 @@ Razer technical support answers a wheel complaint with a fixed checklist, so col
 - Razer support, downloads: https://mysupport.razer.com/app/answers/detail/a_id/6385
 - Firmware updater for RZ01-04390 (v2.01.01_r1, 2024-01-24; no wheel fix in its release notes): https://mysupport.razer.com/app/answers/detail/a_id/6110
 - Teardown: https://www.techpowerup.com/review/razer-viper-v2-pro/4.html
+- Opening the shell and refitting the wheel (PMM kit instructions for the Viper V2): https://pmm.gg/pages/viper-v2-kit-instructions
+- Encoder replacement procedure on a similar Razer mouse (iFixit, DeathAdder V3 Pro): https://www.ifixit.com/Guide/Razer+DeathAdder+V3+Pro+Encoder+Replacement/199552
+- TTC encoder, maker's store: https://ttcswitches.com/products/ttc-encoder
 - Protocol: https://github.com/openrazer/openrazer
 
 ## Findings log
@@ -108,6 +134,7 @@ Razer technical support answers a wheel complaint with a fixed checklist, so col
 - 2026-12-12: filter logic changed to hold-on-reversal (hold 80 ms): the 15:41 capture showed a bounce on restarting after a 281 ms pause, which the 120 ms window let through. Replay: both recorded bounces dropped, all deliberate reversals kept. Compensation (`-Compensate`) stays off until more captures confirm that a bounce replaces a real notch.
 - 2026-12-13: correction to the 15:12 entry: the reversal rate is 0.5% (1 of 197 notches), not 1.5%; the 1.5% also counted the 2 `BURST` rows, later found to be artefacts. The three reference captures still carry `BURST` labels in their `anomaly` column (2, 34 and 18 rows): ignore them, only `REVERSAL` is a bounce. Measured rate on 2026-12-12: 0-0.5% per capture.
 - 2026-12-15, `wheel-test.html` with the filter off: Test DOWN 3 reversals in 96 notches (3.1%), Test UP 19 in 147 (12.9%) in 17 s. The fault has worsened sharply in three days and still favours the UP direction. Compressed air on the wheel brought no improvement; another mouse on the same PC shows no reversals, so the PC is ruled out.
+- 2026-12-17: encoder size checked again, since forum answers quote 9 mm: that figure belongs to the original Viper (RZ01-0255). For the V2 Pro the only measured source is the TechPowerUp teardown, 12 mm Kailh; no report of a later supplier change was found. The repair procedure is now in "Replacing the encoder".
 
 ## License
 
